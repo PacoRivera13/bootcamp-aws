@@ -1,6 +1,6 @@
 # StudyNotes – clase 03: `GET /health`
 
-Un solo stack CDK (`StudyNotesClass3`) con:
+Un solo stack CDK (`StudyNotesClass3`), fijado a la región **`us-east-2`** en `bin/app.ts` (la SCP de la organización bloquea `us-east-1`), con:
 
 - Lambda `studynotes-class3-health`: Node.js 22, arm64, 128 MB y timeout de 3 s.
 - API Gateway HTTP API con una sola ruta, `GET /health`, y throttling de 10 req/s (burst 20).

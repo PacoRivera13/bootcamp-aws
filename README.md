@@ -55,7 +55,8 @@ clase-03/app/
 ### Prerequisites
 
 - Node.js 22+ and npm
-- AWS CLI v2 with a configured profile. The stack deploys to the **account and region of that profile**.
+- AWS CLI v2 with a configured profile set to **`us-east-2` (US East – Ohio)**. The stack uses the profile's account, but its region is **pinned to `us-east-2`** in `bin/app.ts`.
+  > The bootcamp organization's Service Control Policy denies CloudFormation, Lambda and API Gateway in other regions, including `us-east-1`. Keep everything in `us-east-2`.
 - The CDK CLI does not need to be installed globally: it's a dev dependency, so use `npx cdk`.
 
 ### Deploy, test, destroy
@@ -126,7 +127,7 @@ const config = JSON.parse(process.env.HEALTH_CONFIG); // variable doesn't exist
 
 ### Where to look in the AWS console
 
-- **Set the region first.** The region selector in the top-right corner filters almost everything. The stack lives in the region of your CLI profile.
+- **Set the region first.** The region selector in the top-right corner filters almost everything. Choose **US East (Ohio) – `us-east-2`**.
 - **CloudFormation → Stacks → `StudyNotesClass3` → Resources** lists every resource, with links.
 - **Resource Groups & Tag Editor** can find them by tag: `Project=StudyNotes` or `Class=clase-03`.
 - **CloudTrail → Event history** shows who created or changed what. Resources are created by `cdk-…-cfn-exec-role`, on behalf of CloudFormation.
